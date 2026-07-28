@@ -1,0 +1,56 @@
+name: Build and Deploy to S3
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'v*'
+
+jobs:
+  build-and-deploy:
+    runs-on: codebuild-xprints-build-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          BRANCH_NAME: ${{ github.ref_name }}
+          VITE_BASE_URL: /${{ github.event.repository.name }}/${{ github.ref_name }}/
+        run: |
+          if [ "$BRANCH_NAME" = "main" ]; then
+            export VITE_BASE_URL="/$REPO_NAME/"
+          fi
+          npm run build
+
+      - name: Set S3 path
+        id: s3-path
+        env:
+          BUCKET_NAME: xprints-project-planner
+          REPO_NAME: ${{ github.event.repository.name }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$BRANCH_NAME" = "main" ]; then
+            echo "path=s3://$BUCKET_NAME/$REPO_NAME" >> $GITHUB_OUTPUT
+          else
+            echo "path=s3://$BUCKET_NAME/$REPO_NAME/$BRANCH_NAME" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Deploy to S3
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: us-east-2
+        run: |
+          aws s3 sync dist/ ${{ steps.s3-path.outputs.path }} \
+            --delete \
+            --region $AWS_REGION
