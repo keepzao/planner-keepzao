@@ -9,7 +9,10 @@ const baseUrl = process.env.VITE_BASE_URL || "";
 
 const config = defineConfig({
 	base: baseUrl,
-	resolve: { tsconfigPaths: true },
+	resolve: { tsconfigPaths: true, dedupe: ["react", "react-dom"] },
+	optimizeDeps: {
+		include: ["react", "react-dom", "framer-motion", "zustand"],
+	},
 	plugins: [
 		devtools(),
 		tailwindcss(),

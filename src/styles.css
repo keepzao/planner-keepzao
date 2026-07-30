@@ -29,6 +29,22 @@
   --accent-foreground: oklch(0.214 0.009 43.1);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
+  /* Chama — tokens de status (extensão controlada do DS) */
+  --success: oklch(0.617 0.146 156.2);
+  --success-foreground: oklch(0.98 0.02 156.2);
+  --warning: oklch(0.705 0.174 63.5);
+  --warning-foreground: oklch(0.4 0.09 63.5);
+  /* Chama — superfícies, glow e elevação (extensão semântica do DS) */
+  --surface: oklch(0.984 0.006 78);
+  --surface-2: oklch(0.968 0.008 80);
+  --elevated: oklch(1 0 0);
+  --border-interactive: oklch(0.86 0.01 70);
+  --glow: oklch(0.852 0.199 91.936);
+  --glow-strong: oklch(0.86 0.21 92);
+  --shadow-color: 30 22 8;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.05);
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.04), 0 12px 28px -18px rgb(var(--shadow-color) / 0.22);
+  --shadow-pop: 0 4px 12px -4px rgb(var(--shadow-color) / 0.12), 0 24px 48px -24px rgb(var(--shadow-color) / 0.28);
   --border: oklch(0.922 0.005 34.3);
   --input: oklch(0.922 0.005 34.3);
   --ring: oklch(0.714 0.014 41.2);
@@ -49,25 +65,40 @@
 }
 
 .dark {
-  --background: oklch(0.147 0.004 49.3);
-  --foreground: oklch(0.986 0.002 67.8);
-  --card: oklch(0.214 0.009 43.1);
-  --card-foreground: oklch(0.986 0.002 67.8);
-  --popover: oklch(0.214 0.009 43.1);
-  --popover-foreground: oklch(0.986 0.002 67.8);
-  --primary: oklch(0.795 0.184 86.047);
-  --primary-foreground: oklch(0.421 0.095 57.708);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.268 0.011 36.5);
-  --muted-foreground: oklch(0.714 0.014 41.2);
-  --accent: oklch(0.268 0.011 36.5);
-  --accent-foreground: oklch(0.986 0.002 67.8);
+  /* Superfícies escuras levemente aquecidas — nunca preto puro */
+  --background: oklch(0.171 0.012 66);
+  --foreground: oklch(0.97 0.006 80);
+  --card: oklch(0.216 0.014 66);
+  --card-foreground: oklch(0.97 0.006 80);
+  --popover: oklch(0.232 0.015 66);
+  --popover-foreground: oklch(0.97 0.006 80);
+  --primary: oklch(0.83 0.185 88);
+  --primary-foreground: oklch(0.28 0.07 66);
+  --secondary: oklch(0.262 0.012 66);
+  --secondary-foreground: oklch(0.97 0.006 80);
+  --muted: oklch(0.258 0.012 66);
+  --muted-foreground: oklch(0.735 0.02 72);
+  --accent: oklch(0.28 0.015 66);
+  --accent-foreground: oklch(0.97 0.006 80);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.547 0.021 43.1);
+  --success: oklch(0.72 0.155 160);
+  --success-foreground: oklch(0.16 0.03 160);
+  --warning: oklch(0.82 0.16 78);
+  --warning-foreground: oklch(0.24 0.06 66);
+  --surface: oklch(0.198 0.013 66);
+  --surface-2: oklch(0.236 0.015 66);
+  --elevated: oklch(0.248 0.016 66);
+  --border-interactive: oklch(0.42 0.02 70);
+  --glow: oklch(0.83 0.185 88);
+  --glow-strong: oklch(0.87 0.2 90);
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.3);
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.35), 0 14px 30px -18px rgb(var(--shadow-color) / 0.6);
+  --shadow-pop: 0 6px 16px -6px rgb(var(--shadow-color) / 0.5), 0 28px 56px -24px rgb(var(--shadow-color) / 0.7);
+  --border: oklch(0.98 0.01 80 / 11%);
+  --input: oklch(0.98 0.01 80 / 15%);
+  --ring: oklch(0.83 0.185 88 / 0.7);
   --chart-1: oklch(0.905 0.182 98.111);
   --chart-2: oklch(0.795 0.184 86.047);
   --chart-3: oklch(0.681 0.162 75.834);
@@ -101,6 +132,16 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-border-interactive: var(--border-interactive);
+  --color-glow: var(--glow);
+  --color-glow-strong: var(--glow-strong);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -145,5 +186,31 @@ body,
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Troca de tema: transição espacial via View Transitions API (com fallback) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
   }
 }

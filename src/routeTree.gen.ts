@@ -10,43 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as XprintsPreviewIndexRouteImport } from './routes/xprints/preview/index'
+import { Route as SolicitanteIndexRouteImport } from './routes/solicitante/index'
+import { Route as EntregadorIndexRouteImport } from './routes/entregador/index'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminSolicitacoesIndexRouteImport } from './routes/admin/solicitacoes/index'
+import { Route as AdminResumoIndexRouteImport } from './routes/admin/resumo/index'
+import { Route as AdminConfiguracoesIndexRouteImport } from './routes/admin/configuracoes/index'
+import { Route as SolicitanteResumoIdRouteImport } from './routes/solicitante/resumo/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const XprintsPreviewIndexRoute = XprintsPreviewIndexRouteImport.update({
-  id: '/xprints/preview/',
-  path: '/xprints/preview/',
+const SolicitanteIndexRoute = SolicitanteIndexRouteImport.update({
+  id: '/solicitante/',
+  path: '/solicitante/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntregadorIndexRoute = EntregadorIndexRouteImport.update({
+  id: '/entregador/',
+  path: '/entregador/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSolicitacoesIndexRoute = AdminSolicitacoesIndexRouteImport.update({
+  id: '/admin/solicitacoes/',
+  path: '/admin/solicitacoes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminResumoIndexRoute = AdminResumoIndexRouteImport.update({
+  id: '/admin/resumo/',
+  path: '/admin/resumo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminConfiguracoesIndexRoute = AdminConfiguracoesIndexRouteImport.update({
+  id: '/admin/configuracoes/',
+  path: '/admin/configuracoes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolicitanteResumoIdRoute = SolicitanteResumoIdRouteImport.update({
+  id: '/solicitante/resumo/$id',
+  path: '/solicitante/resumo/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/xprints/preview/': typeof XprintsPreviewIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/entregador/': typeof EntregadorIndexRoute
+  '/solicitante/': typeof SolicitanteIndexRoute
+  '/solicitante/resumo/$id': typeof SolicitanteResumoIdRoute
+  '/admin/configuracoes/': typeof AdminConfiguracoesIndexRoute
+  '/admin/resumo/': typeof AdminResumoIndexRoute
+  '/admin/solicitacoes/': typeof AdminSolicitacoesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/xprints/preview': typeof XprintsPreviewIndexRoute
+  '/admin': typeof AdminIndexRoute
+  '/entregador': typeof EntregadorIndexRoute
+  '/solicitante': typeof SolicitanteIndexRoute
+  '/solicitante/resumo/$id': typeof SolicitanteResumoIdRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesIndexRoute
+  '/admin/resumo': typeof AdminResumoIndexRoute
+  '/admin/solicitacoes': typeof AdminSolicitacoesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/xprints/preview/': typeof XprintsPreviewIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/entregador/': typeof EntregadorIndexRoute
+  '/solicitante/': typeof SolicitanteIndexRoute
+  '/solicitante/resumo/$id': typeof SolicitanteResumoIdRoute
+  '/admin/configuracoes/': typeof AdminConfiguracoesIndexRoute
+  '/admin/resumo/': typeof AdminResumoIndexRoute
+  '/admin/solicitacoes/': typeof AdminSolicitacoesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/xprints/preview/'
+  fullPaths:
+    | '/'
+    | '/admin/'
+    | '/entregador/'
+    | '/solicitante/'
+    | '/solicitante/resumo/$id'
+    | '/admin/configuracoes/'
+    | '/admin/resumo/'
+    | '/admin/solicitacoes/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/xprints/preview'
-  id: '__root__' | '/' | '/xprints/preview/'
+  to:
+    | '/'
+    | '/admin'
+    | '/entregador'
+    | '/solicitante'
+    | '/solicitante/resumo/$id'
+    | '/admin/configuracoes'
+    | '/admin/resumo'
+    | '/admin/solicitacoes'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin/'
+    | '/entregador/'
+    | '/solicitante/'
+    | '/solicitante/resumo/$id'
+    | '/admin/configuracoes/'
+    | '/admin/resumo/'
+    | '/admin/solicitacoes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  XprintsPreviewIndexRoute: typeof XprintsPreviewIndexRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  EntregadorIndexRoute: typeof EntregadorIndexRoute
+  SolicitanteIndexRoute: typeof SolicitanteIndexRoute
+  SolicitanteResumoIdRoute: typeof SolicitanteResumoIdRoute
+  AdminConfiguracoesIndexRoute: typeof AdminConfiguracoesIndexRoute
+  AdminResumoIndexRoute: typeof AdminResumoIndexRoute
+  AdminSolicitacoesIndexRoute: typeof AdminSolicitacoesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +143,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/xprints/preview/': {
-      id: '/xprints/preview/'
-      path: '/xprints/preview'
-      fullPath: '/xprints/preview/'
-      preLoaderRoute: typeof XprintsPreviewIndexRouteImport
+    '/solicitante/': {
+      id: '/solicitante/'
+      path: '/solicitante'
+      fullPath: '/solicitante/'
+      preLoaderRoute: typeof SolicitanteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entregador/': {
+      id: '/entregador/'
+      path: '/entregador'
+      fullPath: '/entregador/'
+      preLoaderRoute: typeof EntregadorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/solicitacoes/': {
+      id: '/admin/solicitacoes/'
+      path: '/admin/solicitacoes'
+      fullPath: '/admin/solicitacoes/'
+      preLoaderRoute: typeof AdminSolicitacoesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/resumo/': {
+      id: '/admin/resumo/'
+      path: '/admin/resumo'
+      fullPath: '/admin/resumo/'
+      preLoaderRoute: typeof AdminResumoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/configuracoes/': {
+      id: '/admin/configuracoes/'
+      path: '/admin/configuracoes'
+      fullPath: '/admin/configuracoes/'
+      preLoaderRoute: typeof AdminConfiguracoesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solicitante/resumo/$id': {
+      id: '/solicitante/resumo/$id'
+      path: '/solicitante/resumo/$id'
+      fullPath: '/solicitante/resumo/$id'
+      preLoaderRoute: typeof SolicitanteResumoIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +197,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  XprintsPreviewIndexRoute: XprintsPreviewIndexRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  EntregadorIndexRoute: EntregadorIndexRoute,
+  SolicitanteIndexRoute: SolicitanteIndexRoute,
+  SolicitanteResumoIdRoute: SolicitanteResumoIdRoute,
+  AdminConfiguracoesIndexRoute: AdminConfiguracoesIndexRoute,
+  AdminResumoIndexRoute: AdminResumoIndexRoute,
+  AdminSolicitacoesIndexRoute: AdminSolicitacoesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

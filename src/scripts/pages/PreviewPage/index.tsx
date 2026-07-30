@@ -1,9 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-	Card,
-	CardDescription,
-	CardTitle,
-} from "#/components/ui/card";
+import { Card, CardDescription, CardTitle } from "#/components/ui/card";
 import { PreviewRoutes } from "./routes";
 import { previewPage } from "./styles";
 
