@@ -10,6 +10,9 @@
   <a href="https://github.com/keepzao/planner-keepzao">
     <img alt="Repository" src="https://img.shields.io/badge/GitHub-keepzao%2Fplanner--keepzao-181717?style=flat-square&logo=github" />
   </a>
+  <a href="https://keepzao.github.io/planner-keepzao/">
+    <img alt="GitHub Pages" src="https://img.shields.io/badge/demo-GitHub%20Pages-222?style=flat-square&logo=githubpages&logoColor=fff" />
+  </a>
   <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=111" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=fff" />
   <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=fff" />
@@ -29,6 +32,12 @@ O app separa a experiência em três jornadas independentes:
 | Administrador | `/admin` | Acompanhar métricas, status, filtros, histórico e configuração do canal. |
 
 A página inicial (`/`) funciona como uma escolha de perfil, mantendo as jornadas separadas, mas todas alimentadas pela mesma fonte de dados em memória.
+
+Demo publicada:
+
+```txt
+https://keepzao.github.io/planner-keepzao/
+```
 
 ## O que foi construído
 
@@ -134,6 +143,19 @@ http://localhost:3000
 | `npm run check` | Roda verificação do Biome. |
 | `npm run lint` | Roda apenas lint do Biome. |
 | `npm run format` | Executa formatação com Biome. |
+
+## Deploy
+
+O deploy roda automaticamente pelo GitHub Actions em todo push para `main`.
+
+O workflow em `.github/workflows/deploy-pages.yaml`:
+
+- instala dependências com `npm ci`;
+- executa `npm test`;
+- gera o build com `npm run build`;
+- usa `VITE_BASE_URL` com o nome do repositório para suportar GitHub Pages;
+- cria `404.html` como fallback de SPA para rotas internas;
+- publica o conteúdo de `dist/` no GitHub Pages.
 
 ## Testes
 
